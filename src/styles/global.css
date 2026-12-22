@@ -557,3 +557,146 @@ html[data-theme="dark"] .mobile-drawer{background:#0B162C}
  .home-bottom{padding:46px 0 56px}
 }
 @media(prefers-reduced-motion:reduce){.editorial-image img,.text-link span{transition:none}}
+
+
+/* Accueil immersif : photographies en arrière-plan avec voile translucide */
+.editorial-section{
+  position:relative;
+  display:flex;
+  align-items:center;
+  width:100vw;
+  min-height:460px;
+  margin-left:calc(50% - 50vw);
+  padding:58px max(20px,calc((100vw - 1160px)/2));
+  overflow:hidden;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  background:#030916;
+}
+.editorial-section .editorial-image{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  min-height:0;
+  aspect-ratio:auto;
+  border-radius:0;
+  box-shadow:none;
+  background:#030916;
+}
+.editorial-section .editorial-image img{
+  opacity:.72;
+  filter:saturate(.88);
+}
+.editorial-section .editorial-image:after{
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(2,8,22,.68) 0%,rgba(2,8,22,.34) 48%,rgba(2,8,22,.58) 100%),
+    linear-gradient(0deg,rgba(2,8,22,.45),transparent 42%);
+}
+.editorial-section .image-index{
+  left:max(20px,calc((100vw - 1160px)/2));
+  bottom:18px;
+  z-index:2;
+  color:#e7efff;
+}
+.editorial-section .editorial-copy{
+  position:relative;
+  z-index:1;
+  width:min(680px,100%);
+  max-width:680px;
+  margin:0;
+  padding:clamp(26px,4vw,48px);
+  color:#f1f5fb;
+  background:rgba(3,10,25,.58);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;
+  box-shadow:0 18px 55px rgba(0,0,0,.22);
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
+}
+.editorial-section.editorial-reverse .editorial-copy{
+  order:initial;
+  margin-left:auto;
+  margin-right:0;
+}
+.editorial-section.editorial-reverse .editorial-image{order:initial}
+.editorial-section .editorial-copy .eyebrow{color:#a9c7ff}
+.editorial-section .editorial-copy h2{color:#fff}
+.editorial-section .editorial-copy p:not(.eyebrow){color:#e5edf9}
+.editorial-section .text-link{color:#a9c7ff}
+.editorial-section .text-link:hover{color:#fff}
+
+/* Le projet mis en avant reprend le même traitement photographique */
+.home-project{
+  position:relative;
+  display:flex;
+  align-items:center;
+  width:100vw;
+  min-height:440px;
+  margin-left:calc(50% - 50vw);
+  padding:58px max(20px,calc((100vw - 1160px)/2));
+  overflow:hidden;
+  background:#030916;
+}
+.home-project-visual{
+  position:absolute;
+  inset:0;
+  min-height:0;
+  aspect-ratio:auto;
+  border-radius:0;
+  background:#030916;
+}
+.home-project-visual img{opacity:.68;filter:saturate(.88)}
+.home-project-visual:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(2,8,22,.55),rgba(2,8,22,.28) 48%,rgba(2,8,22,.7));
+}
+.home-project-copy{
+  position:relative;
+  z-index:1;
+  width:min(680px,100%);
+  margin-left:auto;
+  padding:clamp(26px,4vw,48px);
+  color:#f1f5fb;
+  background:rgba(3,10,25,.6);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;
+  box-shadow:0 18px 55px rgba(0,0,0,.22);
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
+}
+.home-project-copy .eyebrow{color:#a9c7ff}
+.home-project-copy h2{color:#fff}
+.home-project-copy>p{color:#e5edf9}
+.home-project-copy .project-example{
+  color:#f1f5fb;
+  background:rgba(255,255,255,.09);
+  border-left-color:#8fb7ff;
+}
+.home-project-copy .text-link{color:#a9c7ff}
+.home-project-visual .project-stamp{z-index:2}
+
+@media(max-width:800px){
+  .editorial-section,.home-project{
+    display:flex;
+    width:100vw;
+    min-height:420px;
+    margin-left:calc(50% - 50vw);
+    padding:38px 18px 56px;
+  }
+  .editorial-section .editorial-copy,
+  .home-project-copy{
+    width:100%;
+    max-width:680px;
+    margin:0 auto;
+    padding:28px 24px;
+  }
+  .editorial-section .image-index{left:18px;bottom:14px}
+}
+@media(max-width:600px){
+  .editorial-section,.home-project{min-height:460px;padding:24px 14px 52px}
+  .editorial-section .editorial-copy,.home-project-copy{padding:24px 20px}
+  .editorial-section .editorial-copy h2,.home-project-copy h2{font-size:clamp(25px,7vw,32px)}
+  .editorial-section .editorial-copy p:not(.eyebrow),.home-project-copy>p{font-size:14px;line-height:1.7}
+}
