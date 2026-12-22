@@ -22,6 +22,7 @@ const { titre, description = site.description } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content={description} />
+    {!site.visibleMoteurs && <meta name="robots" content="noindex" />}
     <title>{titre ? `${titre} — ${site.nom}` : `${site.nom} — Astronomie, DIY & Science participative`}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline>
