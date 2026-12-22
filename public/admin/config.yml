@@ -2,6 +2,7 @@ backend:
   name: github
   repo: astral-media-fr/site
   branch: main
+  auth_scope: public_repo # Le dépôt est public : pas besoin d'accéder aux dépôts privés
 
 local_backend: true
 locale: fr
@@ -23,7 +24,7 @@ collections:
       - { name: titre, label: Titre, widget: string }
       - { name: rubrique, label: Rubrique, widget: relation, collection: rubriques, value_field: "{{slug}}", search_fields: [menu], display_fields: [menu] }
       - { name: theme, label: Thème, widget: string, required: false, hint: "Exemples : Découvertes, Astrophysique, Exploration spatiale, Cosmologie. Sert aux filtres de la rubrique." }
-      - { name: auteur, label: Auteur, widget: select, required: false, options: [Yann, Orion, Olivier, Sullivan] }
+      - { name: auteur, label: Auteur, widget: select, required: false, options: [Yann, Orion, Olivier, Sulyvan] }
       - { name: resume, label: Résumé, widget: text }
       - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false }
       - { name: brouillon, label: Brouillon, widget: boolean, default: true, hint: "Décocher pour publier. Un brouillon n’apparaît pas sur le site, mais reste lisible par tous si le dépôt GitHub est public." }
