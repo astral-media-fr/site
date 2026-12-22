@@ -68,6 +68,7 @@ collections:
         fields:
           - { name: nom, label: Nom, widget: string }
           - { name: description, label: Description (moteurs de recherche), widget: text }
+          - { name: visibleMoteurs, label: Visible sur Google et les autres moteurs de recherche, widget: boolean, default: false, required: false, hint: "À activer quand le site est prêt (mentions légales et e-mail remplis)." }
           - { name: email, label: E-mail de contact, widget: string }
           - { name: responsable, label: Responsable de publication, widget: string }
           - { name: hebergeur, label: Hébergeur (nom et adresse), widget: string }
