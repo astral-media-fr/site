@@ -1,131 +1,112 @@
 ---
 import Base from '../layouts/Base.astro';
-import site from '../data/site.json';
 ---
 
 <Base titre="">
-    <section class="hero-full" role="img" aria-label="Les Piliers de la Création dans la nébuleuse de l’Aigle, photographiés par Hubble">
-      <div class="wrap">
-        <div class="hero-content">
-          <div class="kicker">Média indépendant · Astronomie · DIY · Science participative</div>
-          <h1>Observer.<br><span>Construire.</span><br>Comprendre.</h1>
-          <p>Un média indépendant consacré à l’astronomie amateur, aux sciences de l’Univers et à la fabrication d’instruments. Ici, l’observation du ciel rencontre l’expérimentation : tests de matériel, conception DIY, données scientifiques ouvertes et vulgarisation rigoureuse.</p>
-          <p>Des contenus pour passer de la curiosité à la pratique : méthodes, mesures, sources, résultats et limites présentés honnêtement.</p>
-          <div class="actions">
-            <a class="btn" href="/projets/table-equatoriale/">Voir le projet à la une ↗</a>
-            <a class="btn hero-alt" href="/blog/">Explorer Blog & projets</a>
-          </div>
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="home-hero-image" role="img" aria-label="Photographie astronomique d'une région de formation stellaire"></div>
+    <div class="wrap home-hero-inner">
+      <div class="home-hero-copy">
+        <p class="eyebrow">Astronomie · Exploration · Fabrication</p>
+        <h1 id="home-title">Le ciel comme terrain <span>d’exploration.</span></h1>
+        <p class="home-hero-lead">ASTRAL Media est un média consacré à l’astronomie sous toutes ses formes : observer l’Univers, fabriquer ses propres outils, explorer les données scientifiques et partager les découvertes.</p>
+        <p class="home-hero-note">Des contenus pour comprendre, expérimenter et passer de la curiosité à la pratique.</p>
+        <div class="actions">
+          <a class="btn" href="/blog/">Découvrir les articles <span aria-hidden="true">↗</span></a>
+          <a class="btn hero-alt" href="/a-propos/">Découvrir ASTRAL Media</a>
         </div>
       </div>
-      <span class="hero-label">M16 · NÉBULEUSE DE L’AIGLE · PILIERS DE LA CRÉATION</span>
-      <a class="hero-credit" href="https://science.nasa.gov/image-detail/amf-365f1c75-7d33-4ed8-9a7d-d345aedcd320/" target="_blank" rel="noopener">Image : NASA / ESA / Hubble</a>
+    </div>
+    <p class="home-hero-caption">Explorer l’Univers, à toutes les échelles.</p>
+  </section>
+
+  <div class="wrap home-content">
+    <section class="home-intro" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">Notre approche</p>
+        <h2 id="intro-title">L’astronomie ne se limite pas à regarder les étoiles.</h2>
+      </div>
+      <p>Elle commence à l’oculaire, se poursuit à l’atelier, se prolonge dans les données et s’enrichit du partage des connaissances. ASTRAL Media rassemble ces pratiques dans un même espace éditorial, avec une attention particulière portée aux méthodes, aux sources et à l’expérience réelle.</p>
     </section>
 
-    <div class="wrap">
-      <section class="section">
-        <div class="sectionhead">
-          <div><div class="eyebrow">Ligne éditoriale</div><h2>Les quatre grandes thématiques</h2></div>
-          <p>Un écosystème éditorial reliant observation sur le terrain, conception technique, recherche participative et compréhension physique.</p>
-        </div>
-        <div class="grid-4">
-          <article class="card">
-            <div class="cardart">01 · OBSERVATION</div>
-            <div class="cardbody">
-              <span class="tag">Astronomie</span>
-              <h3>Pratiquer l’astronomie</h3>
-              <p>Observation visuelle, imagerie planétaire et du ciel profond, tests de matériel et préparation des soirées.</p>
-              <a class="read" href="/pratiquer/">Explorer →</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="cardart">02 · ATELIER</div>
-            <div class="cardbody">
-              <span class="tag">DIY & Modélisme</span>
-              <h3>Fabrication & électronique</h3>
-              <p>Tables équatoriales, motorisation pas à pas, Arduino/ESP32, impression 3D, CAO et astro-modélisme.</p>
-              <a class="read" href="/blog/">Explorer →</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="cardart">03 · DONNÉES</div>
-            <div class="cardbody">
-              <span class="tag">Science citoyenne</span>
-              <h3>Science participative</h3>
-              <p>Projets NASA, analyse de courbes de lumière, suivi d’exoplanètes et d’astéroïdes avec Python.</p>
-              <a class="read" href="/participatif/">Explorer →</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="cardart light">04 · OUTILS</div>
-            <div class="cardbody">
-              <span class="tag">Ressources</span>
-              <h3>Outils astro</h3>
-              <p>Cartes du ciel, logiciels open source, éphémérides et accès aux bases de données scientifiques.</p>
-              <a class="read" href="/outils/">Explorer →</a>
-            </div>
-          </article>
-        </div>
-      </section>
+    <section class="editorial-section" aria-labelledby="observe-title">
+      <div class="editorial-image">
+        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1500&q=85" alt="Photographie du ciel profond montrant une région colorée de la Voie lactée" loading="lazy" />
+        <span class="image-index">01 / OBSERVER</span>
+      </div>
+      <div class="editorial-copy">
+        <p class="eyebrow">Observer le ciel</p>
+        <h2 id="observe-title">De la première observation aux images du ciel profond.</h2>
+        <p>Préparer une nuit d’observation, choisir une cible, comprendre les instruments et apprendre à exploiter leurs possibilités : la pratique de l’astronomie s’acquiert progressivement, sur le terrain.</p>
+        <p>Cette thématique accueille des guides d’observation, des retours d’expérience, des essais de matériel et des contenus autour de l’observation visuelle comme de l’imagerie.</p>
+        <a class="text-link" href="/pratiquer/">Explorer la pratique astronomique <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
 
-      <section class="section">
-        <div class="feature">
-          <div class="featurevisual">PROJET EN COURS<br>TABLE ÉQUATORIALE DIY<br><span style="opacity:.85;margin-top:8px;display:block">DOBSON · MOTORISATION · ESSAIS</span></div>
-          <div class="featurecopy">
-            <span class="tag">Projet technique à la une</span>
-            <h2 style="margin-top:12px">Construire une table équatoriale pour Dobson</h2>
-            <p>Conception mécanique, choix techniques, nomenclature, schémas électriques, code source, calibration et essais de suivi sous le ciel : un projet complet documenté étape par étape avec ses limites réelles.</p>
-            <div class="actions" style="margin-top:14px">
-              <a class="btn" href="/projets/table-equatoriale/">Ouvrir la fiche projet →</a>
-            </div>
-          </div>
-        </div>
-      </section>
+    <section class="editorial-section editorial-reverse" aria-labelledby="build-title">
+      <div class="editorial-image">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1500&q=85" alt="Circuit électronique et composants sur un établi" loading="lazy" />
+        <span class="image-index">02 / CONSTRUIRE</span>
+      </div>
+      <div class="editorial-copy">
+        <p class="eyebrow">Fabriquer & expérimenter</p>
+        <h2 id="build-title">Comprendre son matériel, c’est aussi pouvoir le concevoir.</h2>
+        <p>Un instrument astronomique peut devenir le point de départ d’un projet mécanique, électronique ou informatique. Concevoir une monture, automatiser un mouvement, tester un capteur ou fabriquer une pièce : chaque réalisation est une occasion d’apprendre.</p>
+        <p>Nous documenterons ici des projets DIY, des montages électroniques, de la modélisation, de l’impression 3D et des essais techniques, en détaillant autant les choix que les difficultés rencontrées.</p>
+        <a class="text-link" href="/blog/">Voir les projets et réalisations <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
 
-      <section class="section">
-        <div class="sectionhead">
-          <div><div class="eyebrow">Chaîne vidéo</div><h2>Dernières vidéos YouTube</h2></div>
-          <p>Narration en voix off, plans d’établi, schémas scientifiques et résultats de terrain. Chaque vidéo renvoie vers son dossier détaillé.</p>
-        </div>
-        <div class="grid">
-          <article class="card">
-            <div class="yt-thumb"><div><div class="play">▶</div>TABLE ÉQUATORIALE · ÉP. 01</div></div>
-            <div class="cardbody">
-              <span class="tag">Projet DIY</span>
-              <h3>J’ai construit une table équatoriale pour mon Dobson</h3>
-              <p>Présentation du principe géométrique, de l’usinage des secteurs et des premiers tests de suivi.</p>
-              <a class="read" href="/projets/table-equatoriale/">Lire le dossier complémentaire →</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="yt-thumb"><div><div class="play">▶</div>IMAGERIE PLANÉTAIRE</div></div>
-            <div class="cardbody">
-              <span class="tag">Observation</span>
-              <h3>Photographier Jupiter au smartphone</h3>
-              <p>Réglages d’acquisition vidéo, empilement et traitement numérique pour débuter sans caméra dédiée.</p>
-              <a class="read" href="/pratiquer/">Voir le guide pratique →</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="yt-thumb"><div><div class="play">▶</div>DONNÉES NASA</div></div>
-            <div class="cardbody">
-              <span class="tag">Science participative</span>
-              <h3>Explorer des données ouvertes de la NASA</h3>
-              <p>Méthode pas à pas pour participer à un projet citoyen et comprendre les limites de l’analyse.</p>
-              <a class="read" href="/participatif/">Découvrir le protocole →</a>
-            </div>
-          </article>
-        </div>
-      </section>
+    <section class="editorial-section" aria-labelledby="science-title">
+      <div class="editorial-image">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1500&q=85" alt="Vue de la Terre et de son atmosphère depuis l'espace" loading="lazy" />
+        <span class="image-index">03 / PARTICIPER</span>
+      </div>
+      <div class="editorial-copy">
+        <p class="eyebrow">Sciences participatives</p>
+        <h2 id="science-title">Les données scientifiques sont aussi un terrain de découverte.</h2>
+        <p>Des programmes de recherche ouvrent certaines de leurs données et proposent au public de contribuer à des tâches scientifiques bien définies. Classification d’images, suivi d’objets ou analyse de mesures : chacun peut découvrir comment se construit un résultat scientifique.</p>
+        <p>Cette rubrique présentera des projets accessibles, leurs objectifs, les protocoles à suivre et les précautions nécessaires pour interpréter les résultats sans leur faire dire plus qu’ils ne disent.</p>
+        <a class="text-link" href="/participatif/">Découvrir les sciences participatives <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
 
-      <section class="section">
-        <div class="shop-banner">
-          <div>
-            <span class="tag">Phase 1 · En préparation</span>
-            <h2 style="margin-top:12px;color:#fff">Boutique & ressources numériques (bientôt disponible)</h2>
-            <p>Les plans cotés, fichiers CAO/STL, schémas électriques et codes sources commentés (à commencer par le dossier complet de la table équatoriale) seront proposés après validation complète de la documentation et des essais.</p>
-          </div>
-          <a class="btn hero-alt" style="white-space:nowrap" href={`mailto:${site.email}?subject=Interet%20documentation%20table%20equatoriale`}>Être prévenu ↗</a>
-        </div>
-      </section>
-    </div>
+    <section class="editorial-section editorial-reverse" aria-labelledby="tools-title">
+      <div class="editorial-image">
+        <img src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1500&q=85" alt="Ciel nocturne étoilé au-dessus d'un paysage" loading="lazy" />
+        <span class="image-index">04 / S’ORIENTER</span>
+      </div>
+      <div class="editorial-copy">
+        <p class="eyebrow">Ressources & outils</p>
+        <h2 id="tools-title">Les bons outils pour préparer, observer et analyser.</h2>
+        <p>Cartes du ciel, logiciels, éphémérides, calculateurs et bases de données facilitent la pratique astronomique. Encore faut-il savoir lesquels utiliser, comment les paramétrer et ce que leurs résultats signifient.</p>
+        <p>Nous réunirons des ressources utiles, des explications pratiques et des repères pour choisir les outils adaptés à ses besoins, du débutant à l’amateur expérimenté.</p>
+        <a class="text-link" href="/outils/">Parcourir les outils astronomiques <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="home-project" aria-labelledby="project-title">
+      <div class="home-project-visual">
+        <img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=1500&q=85" alt="Photographie d'un lancement spatial" loading="lazy" />
+        <span class="project-stamp">PROJET DOCUMENTÉ</span>
+      </div>
+      <div class="home-project-copy">
+        <p class="eyebrow">Dans les coulisses d’ASTRAL</p>
+        <h2 id="project-title">Des projets suivis de l’idée aux essais.</h2>
+        <p>Un projet ne se résume pas à son résultat final. Cahier des charges, conception, choix des composants, fabrication, code, mesures et corrections : nous voulons montrer les étapes qui permettent de passer d’une idée à un dispositif fonctionnel.</p>
+        <p class="project-example"><strong>Exemple de dossier :</strong> conception et mise au point d’une table équatoriale motorisée pour télescope Dobson.</p>
+        <a class="text-link" href="/projets/table-equatoriale/">Consulter le projet de table équatoriale <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="home-bottom">
+      <p class="eyebrow">Explorer ASTRAL Media</p>
+      <h2>Un média à construire et à découvrir avec vous.</h2>
+      <p>Articles, dossiers, expériences de terrain et vidéos viendront progressivement enrichir ces thématiques. Notre ambition : proposer des contenus accessibles, documentés et utiles à celles et ceux qui s’intéressent à l’astronomie.</p>
+      <div class="actions">
+        <a class="btn" href="/blog/">Lire les publications</a>
+        <a class="btn alt" href="/a-propos/">En savoir plus sur le média</a>
+      </div>
+    </section>
+  </div>
 </Base>
