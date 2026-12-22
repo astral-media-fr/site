@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: astral-media/site # À remplacer par « organisation/dépôt »
+  repo: astral-media-fr/site
   branch: main
 
 local_backend: true
