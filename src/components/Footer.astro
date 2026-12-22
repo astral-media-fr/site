@@ -1,0 +1,29 @@
+---
+import site from '../data/site.json';
+---
+
+<footer>
+  <div class="wrap">
+    <div class="newsletter">
+      <div>
+        <div class="eyebrow">Newsletter</div>
+        <h2>Les prochaines expériences, dans votre boîte mail.</h2>
+        <p>Nouveaux projets DIY, dossiers scientifiques et comptes rendus d’observation. Une lettre occasionnelle, sans spam.</p>
+      </div>
+      <form action={`mailto:${site.email}`} method="post" enctype="text/plain">
+        <input type="email" name="email" placeholder="votre@email.fr" aria-label="Adresse email" required />
+        <button class="btn" type="submit">M’inscrire ↗</button>
+      </form>
+    </div>
+    <div class="footrow">
+      <a class="brand" href="/"><span class="mark"></span>{site.nom}</a>
+      <div class="footlinks">
+        <a href="/a-propos/">À propos & YouTube</a>
+        <a href="/contacts/">Contacts</a>
+        <a href="/mentions-legales/">Mentions légales</a>
+        <a href="/mentions-legales/#legal-rgpd">RGPD</a>
+        <a href="/mentions-legales/#legal-cookies">Politique de cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,73 @@
+backend:
+  name: github
+  repo: astral-media/site # À remplacer par « organisation/dépôt »
+  branch: main
+
+local_backend: true
+locale: fr
+media_folder: public/images/uploads
+public_folder: /images/uploads
+slug: { encoding: ascii, clean_accents: true }
+
+collections:
+  - name: articles
+    label: Articles
+    label_singular: Article
+    folder: src/content/articles
+    create: true
+    identifier_field: titre
+    slug: "{{slug}}"
+    summary: "{{titre}} ({{rubrique}})"
+    sortable_fields: [date, titre]
+    fields:
+      - { name: titre, label: Titre, widget: string }
+      - { name: rubrique, label: Rubrique, widget: relation, collection: rubriques, value_field: "{{slug}}", search_fields: [menu], display_fields: [menu] }
+      - { name: theme, label: Thème, widget: string, required: false, hint: "Exemples : Découvertes, Astrophysique, Exploration spatiale, Cosmologie. Sert aux filtres de la rubrique." }
+      - { name: auteur, label: Auteur, widget: select, required: false, options: [Yann, Orion, Olivier, Sullivan] }
+      - { name: resume, label: Résumé, widget: text }
+      - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false }
+      - { name: brouillon, label: Brouillon, widget: boolean, default: true, hint: "Décocher pour publier. Un brouillon n’apparaît pas sur le site, mais reste lisible par tous si le dépôt GitHub est public." }
+      - { name: couverture, label: Image de la vignette, widget: image, required: false }
+      - { name: entete, label: Image en haut de l’article, widget: image, required: false }
+      - { name: bandeau, label: Texte du bandeau, widget: string, required: false, hint: "Affiché sur la vignette quand il n’y a pas d’image." }
+      - { name: body, label: Contenu, widget: markdown }
+
+  - name: rubriques
+    label: Rubriques
+    label_singular: Rubrique
+    folder: src/content/rubriques
+    create: true
+    identifier_field: menu
+    summary: "{{menu}}"
+    fields:
+      - { name: menu, label: Nom dans le menu, widget: string }
+      - { name: titre, label: Titre de la page, widget: string }
+      - { name: description, label: Description, widget: text }
+      - { name: image, label: Image de fond, widget: image }
+      - { name: ordre, label: Position dans le menu, widget: number, value_type: int }
+      - name: cartes
+        label: Cartes
+        label_singular: Carte
+        widget: list
+        required: false
+        summary: "{{fields.titre}}"
+        fields:
+          - { name: titre, label: Titre, widget: string }
+          - { name: etiquette, label: Étiquette, widget: string }
+          - { name: texte, label: Texte, widget: text }
+          - { name: bandeau, label: Bandeau, widget: string, required: false }
+          - { name: lien, label: Lien, widget: string, required: false }
+          - { name: texteLien, label: Texte du lien, widget: string, required: false }
+
+  - name: reglages
+    label: Réglages
+    files:
+      - name: site
+        label: Infos du site
+        file: src/data/site.json
+        fields:
+          - { name: nom, label: Nom, widget: string }
+          - { name: description, label: Description (moteurs de recherche), widget: text }
+          - { name: email, label: E-mail de contact, widget: string }
+          - { name: responsable, label: Responsable de publication, widget: string }
+          - { name: hebergeur, label: Hébergeur (nom et adresse), widget: string }

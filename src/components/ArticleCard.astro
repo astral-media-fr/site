@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { article: CollectionEntry<'articles'>; etiquette: string }
+const { article, etiquette } = Astro.props;
+const a = article.data;
+---
+
+<a class="card article-card-click" href={`/articles/${article.id}/`} data-theme-article={a.theme}>
+  {a.couverture ? <img class="article-cover" src={a.couverture} alt="" loading="lazy" /> : <div class="cardart">{a.bandeau ?? 'ASTRAL MEDIA'}</div>}
+  <div class="cardbody">
+    <span class="tag">{a.brouillon && 'Brouillon · '}{a.theme ?? etiquette}</span>
+    <h3>{a.titre}</h3>
+    <p>{a.resume}</p>
+  </div>
+</a>

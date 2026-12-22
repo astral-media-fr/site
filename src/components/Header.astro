@@ -1,0 +1,59 @@
+---
+import site from '../data/site.json';
+import { getRubriques } from '../data/contenu';
+
+const liens = [
+  { url: '/', nom: 'Accueil' },
+  ...(await getRubriques()).map((r) => ({ url: `/${r.id}/`, nom: r.data.menu })),
+  { url: '/a-propos/', nom: 'À propos & YouTube' },
+  { url: '/contacts/', nom: 'Contacts' },
+  { url: '/mentions-legales/', nom: 'Mentions légales & RGPD' },
+];
+const ici = Astro.url.pathname;
+---
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><span class="mark"></span>{site.nom}</a>
+    <div class="navright">
+      <button class="theme" id="themeBtn" type="button">Changer de thème</button>
+      <button class="burger" id="burgerBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+        <span class="burger-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-drawer" id="menu" aria-label="Menu principal" hidden>
+  {liens.map((l) => <a href={l.url} class:list={{ active: l.url === ici }}>{l.nom}</a>)}
+</nav>
+
+<script>
+  const racine = document.documentElement;
+  const theme = document.getElementById('themeBtn')!;
+  const burger = document.getElementById('burgerBtn')!;
+  const menu = document.getElementById('menu')!;
+
+  const libelle = () => (theme.textContent = racine.dataset.theme === 'dark' ? '☀ Mode clair' : '☾ Mode sombre');
+  libelle();
+  theme.addEventListener('click', () => {
+    racine.dataset.theme = racine.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('site-theme', racine.dataset.theme); } catch {}
+    libelle();
+  });
+
+  const ouvrir = (oui: boolean) => {
+    menu.hidden = !oui;
+    burger.classList.toggle('is-open', oui);
+    burger.setAttribute('aria-expanded', String(oui));
+    burger.setAttribute('aria-label', oui ? 'Fermer le menu' : 'Ouvrir le menu');
+  };
+  burger.addEventListener('click', () => ouvrir(menu.hidden));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) { ouvrir(false); burger.focus(); }
+  });
+  document.addEventListener('click', (e) => {
+    const cible = e.target as Node;
+    if (!menu.hidden && !menu.contains(cible) && !burger.contains(cible)) ouvrir(false);
+  });
+</script>

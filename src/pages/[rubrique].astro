@@ -1,0 +1,94 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import site from '../data/site.json';
+import { getArticles, getRubriques } from '../data/contenu';
+
+export async function getStaticPaths() {
+  return Promise.all(
+    (await getRubriques()).map(async (rubrique) => ({
+      params: { rubrique: rubrique.id },
+      props: { rubrique, articles: await getArticles(rubrique.id) },
+    })),
+  );
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { rubrique, articles } = Astro.props;
+const r = rubrique.data;
+const cartes = r.cartes ?? [];
+const themes = [...new Set(articles.map((a) => a.data.theme).filter(Boolean))];
+---
+
+<Base titre={r.titre} description={r.description}>
+  <div class="wrap">
+    <section class="category-hero" style={`background-image:url("${r.image}")`}>
+      <div class="wrap">
+        <div class="eyebrow">{site.nom} · RUBRIQUE</div>
+        <h1>{r.titre}</h1>
+        <p>{r.description}</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      {rubrique.id === 'blog' && (
+        <div class="feature" style="margin-bottom:28px">
+          <div class="featurevisual">FICHE TECHNIQUE · AL-DIY-001<br />TABLE ÉQUATORIALE DOBSON</div>
+          <div class="featurecopy">
+            <span class="tag">Projet prioritaire</span>
+            <h2 style="margin-top:10px">Table équatoriale pour télescope Dobson</h2>
+            <p>Cahier des charges, nomenclature, plans/schémas, code source commenté, calibration, essais, limites et budget estimé.</p>
+            <a class="btn" style="margin-top:12px" href="/projets/table-equatoriale/">Consulter la fiche complète →</a>
+          </div>
+        </div>
+      )}
+
+      {themes.length > 1 && (
+        <div class="filter-bar">
+          <button class="filter-btn active" type="button" data-filtre="">Tout</button>
+          {themes.map((t) => <button class="filter-btn" type="button" data-filtre={t}>{t}</button>)}
+        </div>
+      )}
+
+      {articles.length > 0 && (
+        <div class="grid" style="margin-bottom:28px">
+          {articles.map((article) => <ArticleCard article={article} etiquette={r.menu} />)}
+        </div>
+      )}
+
+      {cartes.length > 0 && (
+        <div class={cartes.some((c) => c.bandeau) ? 'grid' : 'grid-2'}>
+          {cartes.map((c) => {
+            const externe = c.lien?.startsWith('http');
+            return (
+              <article class="card">
+                {c.bandeau && <div class="cardart">{c.bandeau}</div>}
+                <div class="cardbody">
+                  <span class="tag">{c.etiquette}</span>
+                  <h3>{c.titre}</h3>
+                  <p>{c.texte}</p>
+                  {c.lien && <a class="read" href={c.lien} target={externe ? '_blank' : undefined} rel={externe ? 'noopener' : undefined}>{c.texteLien ?? 'Ouvrir →'}</a>}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      {!articles.length && !cartes.length && <p class="lead">Les premiers contenus de cette rubrique arrivent bientôt.</p>}
+    </section>
+  </div>
+</Base>
+
+<script>
+  const boutons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  boutons.forEach((b) =>
+    b.addEventListener('click', () => {
+      boutons.forEach((x) => x.classList.toggle('active', x === b));
+      document.querySelectorAll<HTMLElement>('.article-card-click').forEach((c) => {
+        c.style.display = !b.dataset.filtre || c.dataset.themeArticle === b.dataset.filtre ? '' : 'none';
+      });
+    }),
+  );
+</script>

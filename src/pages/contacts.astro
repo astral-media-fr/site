@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+
+<Base titre="Contacts">
+    <div class="wrap">
+      <div class="pagehead">
+        <div class="eyebrow">Échanges · Questions · Propositions</div>
+        <h1>Contacts</h1>
+        <p class="lead">Une question sur un projet DIY, une remarque scientifique, une proposition de dossier ou une prise de contact ? Voici comment écrire à {site.nom}.</p>
+      </div>
+      <section class="section-tight">
+        <div class="panel">
+          <h2>Écrire par e-mail</h2>
+          <p>Adresse directe : <a href={`mailto:${site.email}`} style="color:var(--accent);font-weight:700">{site.email}</a></p>
+          <p style="margin-top:10px">
+            <a class="btn" href={`mailto:${site.email}`}>Ouvrir mon client mail ↗</a>
+          </p>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <h2>Envoyer un message</h2>
+          <form class="contact-form" action={`mailto:${site.email}`} method="post" enctype="text/plain" style="display:grid;gap:12px;max-width:560px">
+            <input type="text" name="nom" placeholder="Votre nom ou pseudo" required>
+            <input type="email" name="email" placeholder="votre@email.fr" required>
+            <textarea name="message" rows="5" placeholder="Votre message…" required></textarea>
+            <button class="btn" type="submit">Préparer l’e-mail ↗</button>
+          </form>
+        </div>
+      </section>
+    </div>
+</Base>

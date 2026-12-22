@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+
+<Base titre="Mentions légales, RGPD & Cookies">
+    <div class="wrap">
+      <div class="pagehead">
+        <div class="eyebrow">Conformité · France</div>
+        <h1>Mentions légales, RGPD & Cookies</h1>
+        <p class="lead">Informations réglementaires, protection des données personnelles et politique de gestion des cookies.</p>
+      </div>
+      <section class="section-tight">
+        <div class="panel" style="margin-bottom:18px" id="legal-mentions">
+          <h2>Mentions légales</h2>
+          <p><strong>Nom du média :</strong> {site.nom}<br>
+          <strong>Responsable de publication :</strong> {site.responsable}<br>
+          <strong>Contact :</strong> <a href={`mailto:${site.email}`} style="color:var(--accent);font-weight:700">{site.email}</a><br>
+          <strong>Hébergeur :</strong> {site.hebergeur}</p>
+        </div>
+        <div class="panel" style="margin-bottom:18px" id="legal-rgpd">
+          <h2>Politique de confidentialité & RGPD</h2>
+          <p>Les données personnelles collectées (adresse e-mail pour la newsletter ou le contact) sont limitées au strict nécessaire et ne sont jamais revendues à des tiers. Droit d’accès, de rectification et de suppression sur demande à <a href={`mailto:${site.email}`} style="color:var(--accent);font-weight:700">{site.email}</a>.</p>
+        </div>
+        <div class="panel" id="legal-cookies">
+          <h2>Politique de cookies</h2>
+          <p>Ce site utilise uniquement le stockage local (<code>localStorage</code>) afin de mémoriser votre préférence de thème (clair ou sombre). Aucun cookie publicitaire ni traceur tiers n’est déposé en Phase 1.</p>
+        </div>
+      </section>
+    </div>
+</Base>

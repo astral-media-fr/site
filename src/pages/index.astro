@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+
+<Base titre="">
+    <section class="hero-full" role="img" aria-label="Les Piliers de la Création dans la nébuleuse de l’Aigle, photographiés par Hubble">
+      <div class="wrap">
+        <div class="hero-content">
+          <div class="kicker">Média indépendant · Astronomie · DIY · Science participative</div>
+          <h1>Observer.<br><span>Construire.</span><br>Comprendre.</h1>
+          <p>Un média indépendant consacré à l’astronomie amateur, aux sciences de l’Univers et à la fabrication d’instruments. Ici, l’observation du ciel rencontre l’expérimentation : tests de matériel, conception DIY, données scientifiques ouvertes et vulgarisation rigoureuse.</p>
+          <p>Des contenus pour passer de la curiosité à la pratique : méthodes, mesures, sources, résultats et limites présentés honnêtement.</p>
+          <div class="actions">
+            <a class="btn" href="/projets/table-equatoriale/">Voir le projet à la une ↗</a>
+            <a class="btn hero-alt" href="/blog/">Explorer Blog & projets</a>
+          </div>
+        </div>
+      </div>
+      <span class="hero-label">M16 · NÉBULEUSE DE L’AIGLE · PILIERS DE LA CRÉATION</span>
+      <a class="hero-credit" href="https://science.nasa.gov/image-detail/amf-365f1c75-7d33-4ed8-9a7d-d345aedcd320/" target="_blank" rel="noopener">Image : NASA / ESA / Hubble</a>
+    </section>
+
+    <div class="wrap">
+      <section class="section">
+        <div class="sectionhead">
+          <div><div class="eyebrow">Ligne éditoriale</div><h2>Les quatre grandes thématiques</h2></div>
+          <p>Un écosystème éditorial reliant observation sur le terrain, conception technique, recherche participative et compréhension physique.</p>
+        </div>
+        <div class="grid-4">
+          <article class="card">
+            <div class="cardart">01 · OBSERVATION</div>
+            <div class="cardbody">
+              <span class="tag">Astronomie</span>
+              <h3>Pratiquer l’astronomie</h3>
+              <p>Observation visuelle, imagerie planétaire et du ciel profond, tests de matériel et préparation des soirées.</p>
+              <a class="read" href="/pratiquer/">Explorer →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="cardart">02 · ATELIER</div>
+            <div class="cardbody">
+              <span class="tag">DIY & Modélisme</span>
+              <h3>Fabrication & électronique</h3>
+              <p>Tables équatoriales, motorisation pas à pas, Arduino/ESP32, impression 3D, CAO et astro-modélisme.</p>
+              <a class="read" href="/blog/">Explorer →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="cardart">03 · DONNÉES</div>
+            <div class="cardbody">
+              <span class="tag">Science citoyenne</span>
+              <h3>Science participative</h3>
+              <p>Projets NASA, analyse de courbes de lumière, suivi d’exoplanètes et d’astéroïdes avec Python.</p>
+              <a class="read" href="/participatif/">Explorer →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="cardart light">04 · OUTILS</div>
+            <div class="cardbody">
+              <span class="tag">Ressources</span>
+              <h3>Outils astro</h3>
+              <p>Cartes du ciel, logiciels open source, éphémérides et accès aux bases de données scientifiques.</p>
+              <a class="read" href="/outils/">Explorer →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="feature">
+          <div class="featurevisual">PROJET EN COURS<br>TABLE ÉQUATORIALE DIY<br><span style="opacity:.85;margin-top:8px;display:block">DOBSON · MOTORISATION · ESSAIS</span></div>
+          <div class="featurecopy">
+            <span class="tag">Projet technique à la une</span>
+            <h2 style="margin-top:12px">Construire une table équatoriale pour Dobson</h2>
+            <p>Conception mécanique, choix techniques, nomenclature, schémas électriques, code source, calibration et essais de suivi sous le ciel : un projet complet documenté étape par étape avec ses limites réelles.</p>
+            <div class="actions" style="margin-top:14px">
+              <a class="btn" href="/projets/table-equatoriale/">Ouvrir la fiche projet →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionhead">
+          <div><div class="eyebrow">Chaîne vidéo</div><h2>Dernières vidéos YouTube</h2></div>
+          <p>Narration en voix off, plans d’établi, schémas scientifiques et résultats de terrain. Chaque vidéo renvoie vers son dossier détaillé.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="yt-thumb"><div><div class="play">▶</div>TABLE ÉQUATORIALE · ÉP. 01</div></div>
+            <div class="cardbody">
+              <span class="tag">Projet DIY</span>
+              <h3>J’ai construit une table équatoriale pour mon Dobson</h3>
+              <p>Présentation du principe géométrique, de l’usinage des secteurs et des premiers tests de suivi.</p>
+              <a class="read" href="/projets/table-equatoriale/">Lire le dossier complémentaire →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="yt-thumb"><div><div class="play">▶</div>IMAGERIE PLANÉTAIRE</div></div>
+            <div class="cardbody">
+              <span class="tag">Observation</span>
+              <h3>Photographier Jupiter au smartphone</h3>
+              <p>Réglages d’acquisition vidéo, empilement et traitement numérique pour débuter sans caméra dédiée.</p>
+              <a class="read" href="/pratiquer/">Voir le guide pratique →</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="yt-thumb"><div><div class="play">▶</div>DONNÉES NASA</div></div>
+            <div class="cardbody">
+              <span class="tag">Science participative</span>
+              <h3>Explorer des données ouvertes de la NASA</h3>
+              <p>Méthode pas à pas pour participer à un projet citoyen et comprendre les limites de l’analyse.</p>
+              <a class="read" href="/participatif/">Découvrir le protocole →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shop-banner">
+          <div>
+            <span class="tag">Phase 1 · En préparation</span>
+            <h2 style="margin-top:12px;color:#fff">Boutique & ressources numériques (bientôt disponible)</h2>
+            <p>Les plans cotés, fichiers CAO/STL, schémas électriques et codes sources commentés (à commencer par le dossier complet de la table équatoriale) seront proposés après validation complète de la documentation et des essais.</p>
+          </div>
+          <a class="btn hero-alt" style="white-space:nowrap" href={`mailto:${site.email}?subject=Interet%20documentation%20table%20equatoriale`}>Être prévenu ↗</a>
+        </div>
+      </section>
+    </div>
+</Base>

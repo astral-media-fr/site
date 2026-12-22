@@ -1,0 +1,32 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getArticles } from '../../data/contenu';
+
+export async function getStaticPaths() {
+  return (await getArticles()).map((article) => ({ params: { article: article.id }, props: { article } }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { article } = Astro.props;
+const a = article.data;
+const rubrique = (await getEntry(a.rubrique))!;
+const { Content } = await render(article);
+---
+
+<Base titre={a.titre} description={a.resume}>
+  <div class="wrap" style="padding-top:28px">
+    <a class="btn alt" href={`/${rubrique.id}/`}>← {rubrique.data.menu}</a>
+    <article class="article-reader" style="margin-top:20px">
+      <div class="eyebrow">{a.theme ?? rubrique.data.menu}</div>
+      <h1 class="article-titre">{a.titre}</h1>
+      <p class="lead">{a.resume}</p>
+      <p class="article-infos">
+        {a.auteur && `Par ${a.auteur} · `}<time datetime={a.date.toISOString().slice(0, 10)}>{a.date.toLocaleDateString('fr-FR', { dateStyle: 'long', timeZone: 'UTC' })}</time>
+      </p>
+      {a.entete && <img class="article-cover" src={a.entete} alt="" />}
+      <div class="article-reader-body"><Content /></div>
+    </article>
+  </div>
+</Base>

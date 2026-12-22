@@ -1,0 +1,26 @@
+---
+menu: "Outils astro"
+titre: "Outils astro"
+description: "Logiciels, cartes du ciel, calculateurs, catalogues et ressources pour préparer et analyser les observations."
+image: "https://images-assets.nasa.gov/image/PIA17011/PIA17011~orig.jpg"
+ordre: 6
+cartes:
+  - titre: "Stellarium"
+    etiquette: "Planétarium"
+    texte: "Préparer une nuit d’observation avec des cartes célestes réalistes et simuler le champ de vos oculaires."
+    bandeau: "CARTES DU CIEL"
+    lien: "https://stellarium.org/fr/"
+    texteLien: "Ouvrir Stellarium →"
+  - titre: "Événements célestes"
+    etiquette: "Visibilité"
+    texte: "Suivre les phases de la Lune, les planètes, les occultations, les pluies d’étoiles filantes et les passages de satellites."
+    bandeau: "ÉPHÉMÉRIDES"
+    lien: "/actualites/"
+    texteLien: "Voir les actualités →"
+  - titre: "Science participative"
+    etiquette: "Données"
+    texte: "Accéder à des projets participatifs et à des archives scientifiques ouvertes pour contribuer à la recherche."
+    bandeau: "BASES OUVERTES"
+    lien: "/participatif/"
+    texteLien: "Explorer la rubrique →"
+---

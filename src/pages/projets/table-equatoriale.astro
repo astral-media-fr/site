@@ -1,0 +1,127 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+---
+
+<Base titre="Table équatoriale pour télescope Dobson">
+    <div class="wrap">
+      <div class="pagehead">
+        <div class="eyebrow">Fiche projet DIY · Réf. AL-DIY-001</div>
+        <h1>Table équatoriale pour télescope Dobson</h1>
+        <p class="lead">Conception, fabrication et validation d’une plateforme motorisée permettant de compenser la rotation terrestre pour l’observation visuelle à fort grossissement et l’imagerie planétaire.</p>
+        <div class="badge-row">
+          <span class="mono-pill">Statut : Prototypage / Documentation V1</span>
+          <span class="mono-pill">Difficulté : Intermédiaire</span>
+          <span class="mono-pill">Catégorie : Fabrication astronomique</span>
+        </div>
+      </div>
+
+      <div class="toc">
+        <div class="eyebrow">Sommaire de la fiche technique</div>
+        <ol>
+          <li><a href="#sec-objectif">Objectif du projet</a></li>
+          <li><a href="#sec-cdc">Cahier des charges initial</a></li>
+          <li><a href="#sec-nomenclature">Matériel & Nomenclature</a></li>
+          <li><a href="#sec-plans">Plans cotés & Schémas électriques</a></li>
+          <li><a href="#sec-code">Code source (exemple)</a></li>
+          <li><a href="#sec-tests">Calibration, tests & limites</a></li>
+          <li><a href="#sec-budget">Budget estimé</a></li>
+        </ol>
+      </div>
+
+      <div class="project-layout">
+        <div class="project-main">
+          <section id="sec-objectif">
+            <h2>1. Objectif du projet</h2>
+            <p>Permettre le suivi équatorial d’un télescope Dobson durant environ 45 à 60 minutes sans modification lourde de la base d’origine, pour faciliter l’observation planétaire et l’acquisition vidéo.</p>
+          </section>
+          <section id="sec-cdc">
+            <h2>2. Cahier des charges initial</h2>
+            <ul>
+              <li><strong>Autonomie de suivi :</strong> 45 à 60 minutes avant réinitialisation.</li>
+              <li><strong>Alimentation :</strong> autonome sur batterie 12 V / USB-C pour le terrain.</li>
+              <li><strong>Reproductibilité :</strong> pièces usinables à l’atelier (bois/aluminium) ou imprimables en 3D.</li>
+            </ul>
+          </section>
+          <section id="sec-nomenclature">
+            <h2>3. Matériel nécessaire & Nomenclature</h2>
+            <table class="spec-table">
+              <thead><tr><th>Réf.</th><th>Composant</th><th>Qté</th><th>Rôle</th></tr></thead>
+              <tbody>
+                <tr><td>M-01</td><td>Plateau supérieur & base (contreplaqué)</td><td>2</td><td>Structure porteuse</td></tr>
+                <tr><td>M-02</td><td>Secteurs circulaires Nord / Sud</td><td>2</td><td>Géométrie selon latitude</td></tr>
+                <tr><td>E-01</td><td>Arduino ou ESP32</td><td>1</td><td>Commande des pas moteur</td></tr>
+                <tr><td>E-02</td><td>Moteur pas à pas + réducteur</td><td>1</td><td>Entraînement régulier</td></tr>
+                <tr><td>E-03</td><td>Driver moteur (TMC / A4988)</td><td>1</td><td>Micro-pas silencieux</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <section id="sec-plans">
+            <h2>4. Plans cotés & Schémas électriques</h2>
+            <div class="callout"><strong>Zone réservée aux plans et schémas :</strong> les plans cotés, fichiers CAO/STL et schémas de câblage seront publiés après validation des tolérances et des licences de diffusion.</div>
+          </section>
+          <section id="sec-code">
+            <h2>5. Code source (squelette Arduino / ESP32)</h2>
+            <div class="code-wrap">
+              <button class="copy-btn" type="button">Copier</button>
+              <pre id="codeBlock" is:raw><code>const int STEP_PIN = 2;
+const int DIR_PIN  = 3;
+unsigned long stepIntervalUs = 10000;
+unsigned long lastStep = 0;
+
+void setup() {
+  pinMode(STEP_PIN, OUTPUT);
+  pinMode(DIR_PIN, OUTPUT);
+  digitalWrite(DIR_PIN, HIGH);
+}
+
+void loop() {
+  unsigned long now = micros();
+  if (now - lastStep >= stepIntervalUs) {
+    lastStep = now;
+    digitalWrite(STEP_PIN, HIGH);
+    delayMicroseconds(5);
+    digitalWrite(STEP_PIN, LOW);
+  }
+}</code></pre>
+            </div>
+          </section>
+          <section id="sec-tests">
+            <h2>6. Calibration, tests & limites connues</h2>
+            <p><strong>Calibration :</strong> aligner l’axe virtuel vers le pôle céleste nord et ajuster <code>stepIntervalUs</code> par dérive sur une étoile brillante.</p>
+            <p><strong>Limites :</strong> course de travail limitée (~50 min) et sensibilité à la mise en station polaire.</p>
+          </section>
+          <section id="sec-budget">
+            <h2>7. Budget de fabrication estimé</h2>
+            <table class="spec-table">
+              <thead><tr><th>Poste</th><th>Estimation</th></tr></thead>
+              <tbody>
+                <tr><td>Bois & quincaillerie</td><td>À renseigner (€)</td></tr>
+                <tr><td>Électronique & alimentation</td><td>À renseigner (€)</td></tr>
+                <tr><td><strong>Total estimé</strong></td><td><strong>À valider après essais</strong></td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+        <aside class="project-aside">
+          <div class="eyebrow">Fiche signalétique</div>
+          <h3 style="margin-top:6px">AL-DIY-001</h3>
+          <table class="spec-table">
+            <tr><th>Niveau</th><td>Intermédiaire</td></tr>
+            <tr><th>Statut</th><td>Phase 1 / Doc V1</td></tr>
+            <tr><th>Fichiers</th><td>En préparation</td></tr>
+          </table>
+          <a class="btn" style="width:100%;justify-content:center;margin-top:12px" href={`mailto:${site.email}?subject=Question%20table%20equatoriale`}>Poser une question ↗</a>
+        </aside>
+      </div>
+    </div>
+</Base>
+
+<script>
+  const bouton = document.querySelector<HTMLButtonElement>('.copy-btn');
+  bouton?.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(document.getElementById('codeBlock')!.innerText);
+    bouton.textContent = 'Copié !';
+    setTimeout(() => (bouton.textContent = 'Copier'), 1600);
+  });
+</script>
